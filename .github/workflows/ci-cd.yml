@@ -144,14 +144,14 @@ jobs:
       - name: Connexion au registre Docker Hub
         uses: docker/login-action@v3
         with:
-          username: ${{ secrets.ineskhalifa }}
+          username: ${{ secrets.USER_NAME }}
           password: ${{ secrets.ACCES_TOKEN }}
 
       - name: Extraire les métadonnées (Tags et Labels sémantiques)
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ secrets.DOCKERHUB_USERNAME }}/productcatalog-api
+          images: ${{ secrets.USER_NAME }}/productcatalog-api
           tags: |
             type=raw,value=latest
             type=sha,format=short
