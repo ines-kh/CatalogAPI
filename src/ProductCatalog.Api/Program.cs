@@ -16,18 +16,16 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+if (!app.Environment.IsEnvironment("Testing"))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.EnsureCreated();
+}
+
 // Swagger activé pour tester l'API localement et dans le conteneur
 app.UseSwagger();
 app.UseSwaggerUI();
-
-// Auto-création de la base de données au démarrage
-using (var scope = app.Services.CreateScope())
-{
-    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-
-    // Crée la base de données et les tables si elles n'existent pas
-    db.Database.EnsureCreated();
-}
 
 // 1. Endpoint d'observabilité / Healthcheck applicatif
 // Measurement - CALMS
@@ -78,4 +76,6 @@ app.MapGet("/api/get-product/{id:int}", async (int id, AppDbContext db) =>
 .WithName("GetProductById");
 
 
+
 app.Run();
+public partial class Program { }
